@@ -153,7 +153,7 @@
 
 <div class="app-banner">
   <strong>Document Tracker · CRM</strong> — Phase 1 wireframes <span class="pill">v3 · CLICKABLE</span>
-  <span class="right">DT theme · + Quotation builder · + Marketing campaigns · Docs only</span>
+  <span class="right">DT theme · Quotation in P1 · Marketing campaigns → P2 · Customer details · Docs only</span>
 </div>
 
 <div class="hdr">
@@ -179,10 +179,10 @@
       <a class="sub" href="#enquiry-create" data-nav="enquiry-create">Create enquiry</a>
       <a class="sub" href="#enquiry-detail" data-nav="enquiry-detail">Enquiry detail</a>
       <a class="sub" href="#quotations" data-nav="quotations">Quotation builder</a>
-      <a class="sub" href="#campaigns" data-nav="campaigns">Marketing campaigns</a>
       <a class="sub" href="#conversion" data-nav="conversion">Conversion dashboard</a>
       <a class="sub" href="#reports" data-nav="reports">Reports hub</a>
       <a class="sub" href="#drm" data-nav="drm">DRM Review</a>
+      <a class="sub dim" href="#campaigns" data-nav="campaigns">Marketing campaigns <span class="tag p2">P2</span></a>
       <a class="sub dim" href="#scope" data-nav="scope">New business <span class="tag p2">P2</span></a>
       <a class="sub dim" href="#scope" data-nav="scope">Action log &amp; meetings <span class="tag p2">P2</span></a>
       <a class="sub" href="#masters" data-nav="masters">Team &amp; masters</a>
@@ -216,7 +216,7 @@
               <div class="panel-b">
                 <table class="t">
                   <tr><th>Customer</th><th>Last response</th><th>Next due</th><th></th></tr>
-                  <tr><td>Amit Food</td><td><span class="b bg-r">High Price</span></td><td class="due-over">17-Feb-26 (289d)</td><td><span class="btn btn-g btn-sm" onclick="openLogCall('Amit Food')">Log call</span></td></tr>
+                  <tr><td><a href="#customer-detail">Amit Food</a></td><td><span class="b bg-r">High Price</span></td><td class="due-over">17-Feb-26 (289d)</td><td><span class="btn btn-g btn-sm" onclick="openLogCall('Amit Food')">Log call</span></td></tr>
                   <tr><td>MILTOP EXPORTS</td><td><span class="b bg-g">Order Booked</span></td><td class="due-over">17-Feb-26 (289d)</td><td><span class="btn btn-g btn-sm" onclick="openLogCall('MILTOP EXPORTS')">Log call</span></td></tr>
                   <tr><td>ASHISH PROVISION STORES</td><td><span class="b bg-y">Price offered</span></td><td class="due-over">18-Feb-26 (288d)</td><td><span class="btn btn-g btn-sm" onclick="openLogCall('ASHISH PROVISION STORES')">Log call</span></td></tr>
                 </table>
@@ -267,31 +267,31 @@
               <th>Last call</th><th>Response</th><th>Next due</th><th>Calls</th><th>Action</th>
             </tr>
             <tr>
-              <td><b>Amit Food</b></td><td>East – Chhattisgarh</td><td>VA 2</td><td>Fortnightly</td>
+              <td><a href="#customer-detail"><b>Amit Food</b></a></td><td>East – Chhattisgarh</td><td>VA 2</td><td>Fortnightly</td>
               <td>03-Feb-26</td><td><span class="b bg-r">High Price</span></td>
               <td class="due-over">17-Feb-26 (289d)</td><td class="num">15</td>
               <td><span class="btn btn-g btn-sm" onclick="openLogCall('Amit Food')">Log call</span></td>
             </tr>
             <tr>
-              <td><b>ASHISH PROVISION STORES</b></td><td>West – Madhya Pradesh</td><td>VA 3</td><td>Fortnightly</td>
+              <td><a href="#customer-detail"><b>ASHISH PROVISION STORES</b></a></td><td>West – Madhya Pradesh</td><td>VA 3</td><td>Fortnightly</td>
               <td>04-Feb-26</td><td><span class="b bg-y">Price offered</span></td>
               <td class="due-over">18-Feb-26 (288d)</td><td class="num">8</td>
               <td><span class="btn btn-g btn-sm" onclick="openLogCall('ASHISH PROVISION STORES')">Log call</span></td>
             </tr>
             <tr>
-              <td><b>MILTOP EXPORTS</b></td><td>West – Gujarat</td><td>VA 4</td><td>Fortnightly</td>
+              <td><a href="#customer-detail"><b>MILTOP EXPORTS</b></a></td><td>West – Gujarat</td><td>VA 4</td><td>Fortnightly</td>
               <td>03-Feb-26</td><td><span class="b bg-g">Order Booked</span></td>
               <td class="due-over">17-Feb-26 (289d)</td><td class="num">21</td>
               <td><span class="btn btn-g btn-sm" onclick="openLogCall('MILTOP EXPORTS')">Log call</span></td>
             </tr>
             <tr>
-              <td><b>Shree Traders</b></td><td>North – Rajasthan</td><td>VA 2</td><td>Weekly</td>
+              <td><a href="#customer-detail"><b>Shree Traders</b></a></td><td>North – Rajasthan</td><td>VA 2</td><td>Weekly</td>
               <td>28-Nov-26</td><td><span class="b bg-k">No Requirement</span></td>
               <td>05-Dec-26 (2d)</td><td class="num">12</td>
               <td><span class="btn btn-g btn-sm" onclick="openLogCall('Shree Traders')">Log call</span></td>
             </tr>
             <tr>
-              <td><b>TAM House</b></td><td>ME – Saudi Arabia</td><td>VA 1</td><td>Monthly</td>
+              <td><a href="#customer-detail"><b>TAM House</b></a></td><td>ME – Saudi Arabia</td><td>VA 1</td><td>Monthly</td>
               <td>28-Nov-26</td><td><span class="b bg-b">Enquiry</span></td>
               <td>28-Dec-26</td><td class="num">6</td>
               <td><span class="btn btn-g btn-sm" onclick="openLogCall('TAM House')">Log call</span></td>
@@ -299,8 +299,84 @@
           </table>
           <div class="note">
             <div class="nt">Module #1 – Customer Calling Update (Phase 1)</div>
-            Replaces zone-wise CRM Sheet for daily call updates. Domestic: response dropdown is enough; call details optional. Next call date can auto-fill from frequency if left empty.
+            Replaces zone-wise CRM Sheet for daily call updates. Click <b>customer name</b> to open Customer details. Domestic: response dropdown is enough; call details optional. Next call date can auto-fill from frequency if left empty.
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CUSTOMER DETAIL ========== -->
+    <section class="view" id="view-customer-detail">
+      <div class="breadcrumb"><a href="#calling">Customers &amp; calling</a> / <b>Amit Food</b> <span class="src capture" style="margin-left:8px">Phase 1</span></div>
+      <div class="card">
+        <div class="card-h">Customer details – Amit Food <span class="wf">WIREFRAME v3</span></div>
+        <div class="card-b">
+          <div class="row" style="justify-content:space-between;margin-bottom:8px">
+            <div>
+              <div style="font-size:18px;font-weight:800">Amit Food</div>
+              <div class="hint">Chhattisgarh · East zone · VA 2 · class A · Fortnightly calling · owner Hitesh (ISE)</div>
+            </div>
+            <div class="row">
+              <span class="btn btn-o" onclick="openAddCustomer()">Edit</span>
+              <a class="btn btn-o" href="#enquiry-create">New enquiry</a>
+              <a class="btn btn-o" href="#quotation-detail">Quotation</a>
+              <span class="btn btn-grey" title="Phase 2">Action point <span class="chip grey">P2</span></span>
+            </div>
+          </div>
+          <div class="row" style="margin-bottom:12px">
+            <span class="btn btn-g btn-lg" onclick="openLogCall('Amit Food')">Log call</span>
+            <a class="btn btn-grey" href="#calling">← Customers</a>
+          </div>
+
+          <div class="g g-4" style="margin-bottom:12px">
+            <div class="kpi"><div class="v">15</div><div class="l">calls logged</div></div>
+            <div class="kpi"><div class="v due-over">17-Feb-26</div><div class="l">next call due · 293 days late</div></div>
+            <div class="kpi"><div class="v">0</div><div class="l">enquiries · 0 converted</div></div>
+            <div class="kpi"><div class="v c-k">—</div><div class="l">no price offered yet</div></div>
+          </div>
+
+          <div class="g g-2">
+            <div class="panel">
+              <div class="panel-h">Customer response mix</div>
+              <div class="panel-b">
+                <div class="hint" style="margin-bottom:8px">Products: Soya Flour Untoasted</div>
+                <div style="display:flex;height:18px;border-radius:4px;overflow:hidden;border:1px solid #e1e5e7">
+                  <div style="flex:2;background:#43a047" title="Order Booked 2"></div>
+                  <div style="flex:4;background:#fbc02d" title="Price offered 4"></div>
+                  <div style="flex:4;background:#e53935" title="High Price 4"></div>
+                  <div style="flex:3;background:#1e88e5" title="Regular Communication 3"></div>
+                  <div style="flex:1;background:#b0bec5" title="No Requirement 1"></div>
+                </div>
+                <div class="row" style="margin-top:8px">
+                  <span class="chip"><span class="b bg-g">2</span> Order Booked</span>
+                  <span class="chip"><span class="b bg-y">4</span> Price offered</span>
+                  <span class="chip"><span class="b bg-r">4</span> High Price</span>
+                  <span class="chip"><span class="b bg-b">3</span> Regular Communication</span>
+                  <span class="chip grey"><span class="b bg-k">1</span> No Requirement</span>
+                </div>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-h">Open items</div>
+              <div class="panel-b">
+                <div class="okbox">No open enquiries or action points.</div>
+                <div class="hint" style="margin-top:8px">When present: open enquiries, pending quotations, and Phase-2 action points will list here.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel" style="margin-top:12px">
+            <div class="panel-h">Timeline</div>
+            <div class="panel-b">
+              <div class="timeline">
+                <div class="ev"><b>03-Feb-26</b> – <span class="b bg-r">High Price</span> · Call · Soya Flour Untoasted<div class="hint">Hitesh (ISE)</div></div>
+                <div class="ev"><b>21-Jan-26</b> – <span class="b bg-r">High Price</span> · Call · Soya Flour Untoasted<div class="hint">Hitesh (ISE)</div></div>
+                <div class="ev"><b>06-Jan-26</b> – <span class="b bg-g">Order Booked</span> · Call · Soya Flour Untoasted<div class="hint">Hitesh (ISE)</div></div>
+                <div class="ev"><b>20-Dec-25</b> – <span class="b bg-y">Price offered</span> · Call · Soya Flour Untoasted<div class="hint">Hitesh (ISE)</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="info"><div class="nt">Navigation</div>Opened from Customers &amp; calling by clicking the customer name. Actions: Log call, Edit, New enquiry, Quotation. Action point = Phase 2.</div>
         </div>
       </div>
     </section>
@@ -836,9 +912,9 @@
 
     <!-- ========== MARKETING CAMPAIGNS ========== -->
     <section class="view" id="view-campaigns">
-      <div class="breadcrumb">CRM / <b>Marketing campaigns</b> <span class="src capture" style="margin-left:8px">Phase 1</span></div>
+      <div class="breadcrumb">CRM / <b>Marketing campaigns</b> <span class="src p2" style="margin-left:8px">Phase 2</span></div>
       <div class="card">
-        <div class="card-h">Marketing campaigns <span class="wf">WIREFRAME v3</span></div>
+        <div class="card-h">Marketing campaigns <span class="wf">WIREFRAME v3 · P2</span></div>
         <div class="card-b">
           <p class="subhead">Plan mailers, WhatsApp broadcasts, price circulars, launches and exhibitions. Build the audience from customers and leads, track every recipient’s response, and see the enquiries each campaign brings in.</p>
           <div class="g g-4" style="margin-bottom:12px">
@@ -905,12 +981,11 @@
                 Can link to / update related <a href="#enquiries">Enquiry</a>.
               </div>
             </div>
-            <div class="panel">
-              <div class="panel-h">D. Marketing campaigns</div>
+            <div class="panel" style="opacity:.75">
+              <div class="panel-h">D. Marketing campaigns <span class="src p2">Phase 2</span></div>
               <div class="panel-b">
-                Plan Email / WhatsApp / Exhibition / price circular.<br><br>
-                Select audience (customers / prospects / leads by zone &amp; VA).<br><br>
-                Track responses → resulting <a href="#enquiries">Enquiries</a>.
+                Deferred to Phase 2. Wireframe kept for reference only.<br><br>
+                Plan Email / WhatsApp / Exhibition; audience; track enquiries later.
               </div>
             </div>
           </div>
@@ -929,10 +1004,9 @@
               <div class="panel-h" style="background:#e8f5e9">PHASE 1 – build now</div>
               <div class="panel-b">
                 <ul>
-                  <li><b>#1 Customer Calling Update</b> – list, Add customer, Log call, Call report</li>
+                  <li><b>#1 Customer Calling Update</b> – list, Add customer, Log call, Call report, <b>Customer details</b></li>
                   <li><b>#2 Enquiry Management</b> + conversion ratio + detail dashboard</li>
                   <li><b>Quotation builder</b> – list, draft/send, line items, last price, preview, link to enquiry</li>
-                  <li><b>Marketing campaigns</b> – plan mailer/WhatsApp/exhibition, audience, track enquiries</li>
                   <li>Today worklist · DRM pack links</li>
                   <li>SAP/Excel reports: orders, PO-pending, outstanding, targets, competitor upload</li>
                   <li>Light follow-up reminders (#14 / #16 partial)</li>
@@ -943,6 +1017,7 @@
               <div class="panel-h" style="background:#fce4ec">PHASE 2 – later</div>
               <div class="panel-b">
                 <ul>
+                  <li><b>Marketing campaigns</b> (moved from Phase 1)</li>
                   <li>#3 New Business Development (full)</li>
                   <li>#5 Credit auto lock · #6 Birthday automation</li>
                   <li>#9 Full visit mgmt · #10 Sample management</li>
@@ -1118,7 +1193,7 @@
 
 <script>
   const views = [
-    'today','calling','call-report','enquiries','enquiry-create','enquiry-detail',
+    'today','calling','customer-detail','call-report','enquiries','enquiry-create','enquiry-detail',
     'quotations','quotation-detail','campaigns',
     'conversion','masters','reports','orders','contracts','outstanding','targets','competitor','drm','flow','scope'
   ];
@@ -1133,7 +1208,9 @@
     const id = current();
     document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'view-' + id));
     document.querySelectorAll('#sidenav a.sub').forEach(a => {
-      a.classList.toggle('act', a.getAttribute('data-nav') === id);
+      const nav = a.getAttribute('data-nav');
+      const act = nav === id || (nav === 'calling' && id === 'customer-detail');
+      a.classList.toggle('act', act);
     });
     window.scrollTo(0, 0);
   }

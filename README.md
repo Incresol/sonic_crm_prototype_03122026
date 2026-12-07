@@ -1,30 +1,31 @@
 # CRM Phase 1 Wireframes – v3 (clickable)
 
 Document Tracker theme (same as MES / Import / CRM). **Docs only.**  
-Builds on v2.1 and adds client-requested **Quotation builder** and **Marketing campaigns**.
+Builds on v2.1 with **Quotation builder** (Phase 1) and **Customer details**. **Marketing campaigns** moved to **Phase 2**.
 
 ## Open
 
 `index.html` in Chrome / Edge → left CRM menu.
 
-## New in v3
+## New / updated in v3
 
-### Quotation builder
-- List with KPIs (count, awaiting reply, expiring, win rate)
-- New / open quotation: customer & terms, line items, last price offered, totals, GST/freight
-- Print-style preview + Copy as text
-- Link to enquiry; Mark as sent / Save draft
+### Customer details (Phase 1)
+- Open by clicking **customer name** on Customers & calling (or Today)
+- Header meta, Log call, Edit, New enquiry, Quotation
+- KPIs: calls logged, next due, enquiries, last price
+- Response mix bar, open items, call timeline
 
-### Marketing campaigns
-- List with KPIs (running, reached, response rate, enquiries from campaigns)
-- New campaign modal: name, type, status, dates, product, venue, budget, owner, objective, message `{name}`
-- Audience: Active customers / Prospects / Open leads · zones · VA · industry · recipient count
+### Quotation builder (Phase 1)
+- List, draft/send, line items, last price, preview, enquiry link
+
+### Marketing campaigns (Phase 2)
+- Kept as reference wireframe; menu marked **P2** (not Phase-1 build)
 
 ## Phase 1 menu (v3)
 
-Today · Customers & calling · Call report · Enquiries · **Quotation builder** · **Marketing campaigns** · Conversion · Reports · DRM · Masters · Scope  
+Today · Customers & calling · Customer details · Call report · Enquiries · **Quotation builder** · Conversion · Reports · DRM · Masters · Scope  
 
-Still Phase 2: New business, Action log & meetings (full), samples, 360, etc.
+Phase 2: **Marketing campaigns**, New business, Action log & meetings, samples, 360, etc.
 
 ## Theme
 
