@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Document Tracker – CRM Phase 1 Wireframes v3</title>
+<style>
+  :root{
+    --green:#4caf50; --green-d:#2e7d32; --green-l:#e8f5e9; --green-m:#c8e6c9;
+    --hdr1:#5fa83a; --hdr2:#79c04b; --hdr3:#bfe3a8;
+    --ink:#222; --muted:#666; --line:#dfe5e8; --bg:#e9edef; --card:#fff;
+    --warn:#fff3cd; --warn-b:#d4a000; --blue:#1e88e5; --orange:#fb8c00; --red:#e53935; --grey:#757575;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{font-family:"Segoe UI",Arial,sans-serif;font-size:12.5px;color:var(--ink);background:var(--bg)}
+  a{color:var(--green-d);text-decoration:none;font-weight:600}
+  a:hover{text-decoration:underline}
+
+  .app-banner{background:#1b1b1b;color:#fff;padding:6px 14px;display:flex;align-items:center;gap:12px;font-size:11px}
+  .app-banner .pill{background:#fff3cd;color:#8a6d00;border:1px dashed var(--warn-b);padding:2px 8px;border-radius:3px;font-weight:700}
+  .app-banner .right{margin-left:auto;opacity:.85}
+
+  /* Document Tracker header – same as MES / Import / CRM */
+  .hdr{height:48px;background:linear-gradient(90deg,var(--hdr1) 0%,var(--hdr2) 45%,var(--hdr3) 100%);display:flex;align-items:center;color:#fff;padding:0 0 0 0;gap:0}
+  .hdr .logo{width:150px;display:flex;align-items:center;justify-content:center}
+  .hdr img{height:30px}
+  .hdr .ham{font-size:18px;margin:0 12px}
+  .hdr .ttl{font-size:12.5px;letter-spacing:.6px}
+  .hdr .hr{margin-left:auto;display:flex;gap:18px;align-items:center;padding-right:18px;color:#222;font-size:12px}
+
+  .shell{display:flex;min-height:calc(100vh - 110px)}
+  /* Document Tracker left menu – light green like MES */
+  .side{
+    width:178px;flex-shrink:0;background:linear-gradient(180deg,#e6f4dd 0%,#fff 55%,#e6f4dd 100%);
+    border-right:1px solid #d7e6cf;padding:0
+  }
+  .side .mi{display:flex;justify-content:space-between;align-items:center;padding:9px 8px;font-weight:700;font-size:11px;color:#111}
+  .side .mi i{font-style:normal;font-size:13px}
+  .side .grp.open{background:#111}
+  .side .grp.open .mi{color:#fff}
+  .side a.sub,.side .sub{
+    display:block;padding:7px 8px 7px 12px;color:#fff;font-size:10px;font-weight:600;text-decoration:none;border-left:3px solid transparent
+  }
+  .side a.sub:hover{background:#3b3b3b;text-decoration:none}
+  .side a.sub.act{background:#3b3b3b;border-left-color:#7cc24d}
+  .side a.sub.dim{opacity:.55}
+  .side .tag{display:inline-block;font-size:8.5px;padding:1px 4px;border-radius:8px;background:#555;color:#ddd;margin-left:3px;font-weight:700}
+  .side .tag.p2{background:#5d4037;color:#ffe0b2}
+
+  .main{flex:1;padding:12px 14px;min-width:0}
+  .view{display:none}
+  .view.on{display:block}
+
+  .card{background:var(--card);border:1px solid var(--line);margin-bottom:12px}
+  .card-h{background:#e3f0da;padding:9px 12px;font-weight:700;font-size:13px;border-bottom:1px solid #d4e5c8;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .card-h .wf{margin-left:auto;background:var(--warn);color:#8a6d00;border:1px dashed var(--warn-b);padding:2px 8px;font-size:10px;border-radius:3px}
+  .card-b{padding:12px}
+  .subhead{color:var(--muted);font-size:11.5px;margin:-4px 0 12px}
+
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .g{display:grid;gap:12px}
+  .g-2{grid-template-columns:repeat(2,1fr)}
+  .g-3{grid-template-columns:repeat(3,1fr)}
+  .g-4{grid-template-columns:repeat(4,1fr)}
+  .g-5{grid-template-columns:repeat(5,1fr)}
+  @media(max-width:980px){.g-3,.g-4,.g-5,.g-2{grid-template-columns:1fr}}
+
+  .kpi{border:1px solid var(--line);border-radius:4px;padding:14px 10px;text-align:center;background:#fff}
+  .kpi .v{font-size:22px;font-weight:700}.kpi .l{color:var(--muted);margin-top:4px;font-size:11px}
+  .c-g{color:var(--green-d)}.c-a{color:var(--orange)}.c-r{color:var(--red)}.c-b{color:var(--blue)}.c-k{color:#555}
+
+  .btn{display:inline-block;padding:7px 12px;border-radius:3px;font-size:11.5px;font-weight:700;border:1px solid transparent;cursor:pointer;text-decoration:none;background:#e4e7e9;color:#333}
+  .btn:hover{text-decoration:none;filter:brightness(.97)}
+  .btn-g{background:var(--green);color:#fff}.btn-o{border-color:var(--green);color:var(--green-d);background:#fff}
+  .btn-grey{background:#e4e7e9;color:#333}.btn-b{background:var(--blue);color:#fff}.btn-r{background:var(--red);color:#fff}
+  .btn-lg{padding:10px 18px;font-size:13px}
+  .btn-sm{padding:4px 8px;font-size:10.5px}
+
+  .fl{font-weight:600;font-size:11px;margin-bottom:4px;display:block}.fl .req{color:var(--red)}
+  .in{border:1px solid #cfd6da;border-radius:3px;height:30px;padding:6px 8px;background:#fff;color:#444;font-size:11.5px;width:100%}
+  .in.ro{background:#eef1f3}.ta{min-height:64px;height:auto;white-space:pre-wrap}
+  .sel{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#888 50%),linear-gradient(135deg,#888 50%,transparent 50%);background-position:calc(100% - 14px) 12px,calc(100% - 9px) 12px;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:22px}
+
+  table.t{width:100%;border-collapse:collapse;font-size:11px}
+  .t th{background:#e6e9eb;border:1px solid #d5dadd;padding:6px 7px;text-align:left;font-weight:700}
+  .t td{border:1px solid #e1e5e7;padding:6px 7px;vertical-align:middle}
+  .t tr:nth-child(even) td{background:#fafbfb}
+  .t tr.clickable{cursor:pointer}.t tr.clickable:hover td{background:#f3faef}
+  .t td.num{text-align:right}
+  .due-over{color:var(--red);font-weight:700}
+
+  .b{display:inline-block;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:700;color:#fff;white-space:nowrap}
+  .bg-g{background:#43a047}.bg-a{background:#fb8c00}.bg-r{background:#e53935}.bg-k{background:#757575}
+  .bg-b{background:#1e88e5}.bg-p{background:#8e24aa}.bg-t{background:#00897b}.bg-y{background:#fbc02d;color:#333}
+
+  .note{background:#fffbe6;border:1px solid #f0d77a;border-radius:4px;padding:8px 12px;font-size:11px;line-height:1.55;margin-top:10px}
+  .note .nt{font-weight:800;color:#8a6d00;margin-bottom:2px}
+  .info{background:#eef7ff;border:1px solid #b3d4fc;border-radius:4px;padding:8px 12px;font-size:11px;line-height:1.55;margin-top:10px}
+  .info .nt{font-weight:800;color:#1565c0;margin-bottom:2px}
+  .okbox{background:#f1f8e9;border:1px solid #c5e1a5;border-radius:4px;padding:8px 12px;font-size:11px;line-height:1.55}
+
+  .panel{border:1px solid var(--line);border-radius:4px;background:#fff}
+  .panel-h{padding:8px 10px;font-weight:700;border-bottom:1px solid #e6ebee;background:#f6f8f9}
+  .panel-b{padding:10px}
+  .sec{font-weight:700;font-size:12px;color:var(--green-d);margin:10px 0 8px;border-bottom:1px solid #e3eadf;padding-bottom:4px}
+
+  .timeline{border-left:2px solid var(--green-m);margin:8px 0 0 8px;padding-left:14px}
+  .timeline .ev{margin-bottom:12px;position:relative}
+  .timeline .ev::before{content:"";position:absolute;left:-19px;top:4px;width:10px;height:10px;border-radius:50%;background:var(--green);border:2px solid #fff;box-shadow:0 0 0 1px var(--green)}
+  .hint{color:var(--muted);font-size:10.5px;margin-top:3px}
+  .chip{display:inline-block;padding:3px 9px;border-radius:12px;background:#eef3ea;border:1px solid #cfe0c3;font-size:10.5px;margin:2px 3px 2px 0;font-weight:600;color:#2f5d22}
+  .chip.grey{background:#f1f3f4;border-color:#d8dde0;color:#555}
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:flex-end}
+  .filters > div{min-width:120px}
+  .foot{height:28px;background:#f4f6f7;text-align:center;line-height:28px;font-size:11px;color:#444;border-top:1px solid #e0e4e6}
+  .breadcrumb{font-size:11px;color:var(--muted);margin-bottom:8px}
+  .breadcrumb a{font-weight:600}
+  .src{font-size:10px;font-weight:700;padding:2px 6px;border-radius:3px;background:#eceff1;color:#455a64}
+  .src.capture{background:#e8f5e9;color:#2e7d32}
+  .src.sap{background:#e3f2fd;color:#1565c0}
+  .src.upload{background:#fff3e0;color:#e65100}
+  .src.p2{background:#efebe9;color:#5d4037}
+
+  .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.35);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+  .modal-bg.on{display:flex}
+  .modal{background:#fff;width:min(520px,100%);max-height:90vh;overflow:auto;border-radius:4px;border:1px solid #ccc;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+  .modal.wide{width:min(640px,100%)}
+  .modal-h{padding:10px 14px;background:#e3f0da;font-weight:700;display:flex;align-items:center;border-bottom:1px solid #d4e5c8;font-size:13px}
+  .modal-h button{margin-left:auto;border:0;background:transparent;font-size:18px;cursor:pointer;line-height:1}
+  .modal-b{padding:14px}
+  .modal-f{padding:10px 14px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px;background:#fafbfb}
+  .toast{position:fixed;bottom:20px;right:20px;background:#1b5e20;color:#fff;padding:10px 14px;border-radius:4px;display:none;z-index:60;font-weight:600}
+  .toast.on{display:block}
+  .linkish{color:var(--green-d);font-weight:600;cursor:pointer;font-size:11.5px}
+  .badge-n{display:inline-block;background:#fbc02d;color:#333;font-size:9px;font-weight:800;padding:1px 5px;border-radius:8px;margin-left:4px}
+  .cbx{display:inline-flex;align-items:center;gap:6px;margin:4px 10px 4px 0;font-size:11.5px;font-weight:600}
+  .cbx i{display:inline-block;width:13px;height:13px;border:1px solid #9aa4aa;border-radius:2px;background:#fff;text-align:center;line-height:11px;font-size:10px;font-style:normal;color:#fff}
+  .cbx.on i{background:#4caf50;border-color:#4caf50}
+  .cbx.on i::after{content:"✓"}
+  .quote-preview{border:1px solid #d5dadd;background:#fff;padding:16px 18px;font-size:11.5px;line-height:1.45}
+  .quote-preview .qh{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #e6ebee;padding-bottom:10px;margin-bottom:10px}
+  .quote-preview .co-name{font-weight:800;font-size:14px;color:#1b5e20}
+  .quote-preview .doc-t{font-weight:800;letter-spacing:1px;font-size:13px}
+  .totals-box{border:1px solid var(--line);background:#fafbfb;padding:10px 12px}
+  .totals-box .tr{display:flex;justify-content:space-between;padding:4px 0;font-size:11.5px}
+  .totals-box .tr.tot{font-weight:800;border-top:1px solid #dfe5e8;margin-top:6px;padding-top:8px;font-size:13px}
+  .line-add{display:grid;grid-template-columns:2fr 80px 70px 90px 90px auto;gap:8px;align-items:end;margin-bottom:8px}
+  @media(max-width:900px){.line-add{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<div class="app-banner">
+  <strong>Document Tracker · CRM</strong> — Phase 1 wireframes <span class="pill">v3 · CLICKABLE</span>
+  <span class="right">DT theme · + Quotation builder · + Marketing campaigns · Docs only</span>
+</div>
+
+<div class="hdr">
+  <div class="logo"><img src="logo.png" alt="Sonic" onerror="this.style.display='none'"></div>
+  <span class="ham">☰</span>
+  <span class="ttl">DOCUMENT TRACKER &nbsp;|&nbsp; CRM MODULE</span>
+  <div class="hr">
+    <span>Viewing as: Hitesh (ISE) · Sales ▾</span>
+    <span>Working date: 03-12-2026</span>
+    <span>●</span>
+  </div>
+</div>
+
+<div class="shell">
+  <aside class="side" id="sidenav">
+    <div class="mi"><span>Dashboard</span><i>◔</i></div>
+    <div class="grp open">
+      <div class="mi"><span>CRM</span><i>⌄ ▦</i></div>
+      <a class="sub" href="#today" data-nav="today">Today <span class="badge-n">28</span></a>
+      <a class="sub" href="#calling" data-nav="calling">Customers &amp; calling</a>
+      <a class="sub" href="#call-report" data-nav="call-report">Call report</a>
+      <a class="sub" href="#enquiries" data-nav="enquiries">Enquiries</a>
+      <a class="sub" href="#enquiry-create" data-nav="enquiry-create">Create enquiry</a>
+      <a class="sub" href="#enquiry-detail" data-nav="enquiry-detail">Enquiry detail</a>
+      <a class="sub" href="#quotations" data-nav="quotations">Quotation builder</a>
+      <a class="sub" href="#campaigns" data-nav="campaigns">Marketing campaigns</a>
+      <a class="sub" href="#conversion" data-nav="conversion">Conversion dashboard</a>
+      <a class="sub" href="#reports" data-nav="reports">Reports hub</a>
+      <a class="sub" href="#drm" data-nav="drm">DRM Review</a>
+      <a class="sub dim" href="#scope" data-nav="scope">New business <span class="tag p2">P2</span></a>
+      <a class="sub dim" href="#scope" data-nav="scope">Action log &amp; meetings <span class="tag p2">P2</span></a>
+      <a class="sub" href="#masters" data-nav="masters">Team &amp; masters</a>
+      <a class="sub" href="#flow" data-nav="flow">Process flow</a>
+      <a class="sub" href="#scope" data-nav="scope">Phase 1 scope</a>
+    </div>
+    <div class="mi"><span>Document Tracking</span><i>‹ ✎</i></div>
+    <div class="mi"><span>User Management</span><i>☺</i></div>
+    <div class="mi"><span>Master Model</span><i>♜</i></div>
+    <div class="mi"><span>Settings</span><i>⚙</i></div>
+  </aside>
+
+  <main class="main">
+
+    <!-- ========== TODAY ========== -->
+    <section class="view" id="view-today">
+      <div class="breadcrumb">CRM / <b>Today</b></div>
+      <div class="card">
+        <div class="card-h">Today – Sales worklist <span class="wf">WIREFRAME v3</span></div>
+        <div class="card-b">
+          <div class="g g-5">
+            <div class="kpi"><div class="v c-r">28</div><div class="l">Calls overdue / due</div></div>
+            <div class="kpi"><div class="v c-a">3</div><div class="l">Enquiry follow-ups due</div></div>
+            <div class="kpi"><div class="v c-b">6</div><div class="l">Open enquiries</div></div>
+            <div class="kpi"><div class="v c-g">2</div><div class="l">Released this week</div></div>
+            <div class="kpi"><div class="v c-g">67%</div><div class="l">MTD enquiry conversion</div></div>
+          </div>
+          <div class="g g-2" style="margin-top:14px">
+            <div class="panel">
+              <div class="panel-h">Calls due / overdue (from Customers &amp; calling)</div>
+              <div class="panel-b">
+                <table class="t">
+                  <tr><th>Customer</th><th>Last response</th><th>Next due</th><th></th></tr>
+                  <tr><td>Amit Food</td><td><span class="b bg-r">High Price</span></td><td class="due-over">17-Feb-26 (289d)</td><td><span class="btn btn-g btn-sm" onclick="openLogCall('Amit Food')">Log call</span></td></tr>
+                  <tr><td>MILTOP EXPORTS</td><td><span class="b bg-g">Order Booked</span></td><td class="due-over">17-Feb-26 (289d)</td><td><span class="btn btn-g btn-sm" onclick="openLogCall('MILTOP EXPORTS')">Log call</span></td></tr>
+                  <tr><td>ASHISH PROVISION STORES</td><td><span class="b bg-y">Price offered</span></td><td class="due-over">18-Feb-26 (288d)</td><td><span class="btn btn-g btn-sm" onclick="openLogCall('ASHISH PROVISION STORES')">Log call</span></td></tr>
+                </table>
+                <div class="row" style="margin-top:8px"><a class="btn btn-o" href="#calling">Open Customers &amp; calling</a></div>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-h">Enquiry follow-ups due</div>
+              <div class="panel-b">
+                <table class="t">
+                  <tr><th>Customer</th><th>Material</th><th>Status</th><th></th></tr>
+                  <tr class="clickable" onclick="go('enquiry-detail')"><td>TAM House</td><td>Lecithin Liquid HD</td><td><span class="b bg-a">In Negotiation</span></td><td><a href="#enquiry-detail">Open</a></td></tr>
+                  <tr class="clickable" onclick="go('enquiry-detail')"><td>QWENKA</td><td>Lecithin Liquid HD</td><td><span class="b bg-b">Open</span></td><td><a href="#enquiry-detail">Open</a></td></tr>
+                </table>
+                <div class="row" style="margin-top:8px">
+                  <a class="btn btn-g" href="#enquiry-create">+ Create enquiry</a>
+                  <a class="btn btn-grey" href="#drm">Prepare DRM</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="info"><div class="nt">Phase 1 daily habit</div>Clear overdue <b>calls</b> on Customers &amp; calling, then work <b>enquiry</b> follow-ups. Both are capture modules in Phase 1.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CUSTOMERS & CALLING ========== -->
+    <section class="view" id="view-calling">
+      <div class="breadcrumb">CRM / <b>Customers &amp; calling</b> <span class="src capture" style="margin-left:8px">Phase 1 capture</span></div>
+      <div class="card">
+        <div class="card-h">Customers &amp; calling <span class="wf">WIREFRAME v3</span></div>
+        <div class="card-b">
+          <p class="subhead">Every customer with its calling frequency, last response and next due call. Sorted by most overdue. (Fields aligned to client prototype; DT theme.)</p>
+          <div class="row" style="justify-content:space-between;margin-bottom:10px">
+            <div class="filters" style="margin:0">
+              <div style="min-width:160px"><span class="fl">Search</span><input class="in" placeholder="Search customer" value=""></div>
+              <div><span class="fl">Zone</span><select class="in sel"><option>All zones</option><option>East</option><option>West</option><option>North</option><option>South</option><option>ME Export</option></select></div>
+              <div><span class="fl">Status</span><select class="in sel"><option>Active</option><option>Inactive</option><option>All</option></select></div>
+            </div>
+            <div class="row">
+              <span class="btn btn-o" onclick="openAddCustomer()">Add customer</span>
+              <span class="btn btn-g" onclick="openLogCall('')">Log a call</span>
+            </div>
+          </div>
+          <table class="t">
+            <tr>
+              <th>Customer</th><th>Zone – State</th><th>VA</th><th>Frequency</th>
+              <th>Last call</th><th>Response</th><th>Next due</th><th>Calls</th><th>Action</th>
+            </tr>
+            <tr>
+              <td><b>Amit Food</b></td><td>East – Chhattisgarh</td><td>VA 2</td><td>Fortnightly</td>
+              <td>03-Feb-26</td><td><span class="b bg-r">High Price</span></td>
+              <td class="due-over">17-Feb-26 (289d)</td><td class="num">15</td>
+              <td><span class="btn btn-g btn-sm" onclick="openLogCall('Amit Food')">Log call</span></td>
+            </tr>
+            <tr>
+              <td><b>ASHISH PROVISION STORES</b></td><td>West – Madhya Pradesh</td><td>VA 3</td><td>Fortnightly</td>
+              <td>04-Feb-26</td><td><span class="b bg-y">Price offered</span></td>
+              <td class="due-over">18-Feb-26 (288d)</td><td class="num">8</td>
+              <td><span class="btn btn-g btn-sm" onclick="openLogCall('ASHISH PROVISION STORES')">Log call</span></td>
+            </tr>
+            <tr>
+              <td><b>MILTOP EXPORTS</b></td><td>West – Gujarat</td><td>VA 4</td><td>Fortnightly</td>
+              <td>03-Feb-26</td><td><span class="b bg-g">Order Booked</span></td>
+              <td class="due-over">17-Feb-26 (289d)</td><td class="num">21</td>
+              <td><span class="btn btn-g btn-sm" onclick="openLogCall('MILTOP EXPORTS')">Log call</span></td>
+            </tr>
+            <tr>
+              <td><b>Shree Traders</b></td><td>North – Rajasthan</td><td>VA 2</td><td>Weekly</td>
+              <td>28-Nov-26</td><td><span class="b bg-k">No Requirement</span></td>
+              <td>05-Dec-26 (2d)</td><td class="num">12</td>
+              <td><span class="btn btn-g btn-sm" onclick="openLogCall('Shree Traders')">Log call</span></td>
+            </tr>
+            <tr>
+              <td><b>TAM House</b></td><td>ME – Saudi Arabia</td><td>VA 1</td><td>Monthly</td>
+              <td>28-Nov-26</td><td><span class="b bg-b">Enquiry</span></td>
+              <td>28-Dec-26</td><td class="num">6</td>
+              <td><span class="btn btn-g btn-sm" onclick="openLogCall('TAM House')">Log call</span></td>
+            </tr>
+          </table>
+          <div class="note">
+            <div class="nt">Module #1 – Customer Calling Update (Phase 1)</div>
+            Replaces zone-wise CRM Sheet for daily call updates. Domestic: response dropdown is enough; call details optional. Next call date can auto-fill from frequency if left empty.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CALL REPORT ========== -->
+    <section class="view" id="view-call-report">
+      <div class="breadcrumb">CRM / <b>Call report</b> <span class="src capture" style="margin-left:8px">From logged calls</span></div>
+      <div class="card">
+        <div class="card-h">Call report – working date 03-12-2026 <span class="wf">WIREFRAME v3</span></div>
+        <div class="card-b">
+          <div class="row" style="margin-bottom:10px">
+            <div><span class="fl">Viewing as</span><select class="in sel" style="min-width:180px"><option>Hitesh (ISE) · Sales</option><option>All team</option><option>HOD view</option></select></div>
+            <div><span class="fl">Working date</span><div class="in" style="min-width:140px">03-12-2026</div></div>
+            <div><span class="fl">Zone</span><select class="in sel"><option>All zones</option><option>East</option><option>West</option></select></div>
+          </div>
+          <table class="t">
+            <tr><th>Customer</th><th>Zone</th><th>Mode</th><th>Response</th><th>Product</th><th>Call date</th><th>Next call</th><th>Owner</th></tr>
+            <tr><td>Amit Food</td><td>East</td><td>Call</td><td><span class="b bg-r">High Price</span></td><td>Lecithin</td><td>03-Feb-26</td><td>17-Feb-26</td><td>Hitesh</td></tr>
+            <tr><td>MILTOP EXPORTS</td><td>West</td><td>Call</td><td><span class="b bg-g">Order Booked</span></td><td>SPC</td><td>03-Feb-26</td><td>17-Feb-26</td><td>Hitesh</td></tr>
+            <tr><td>ASHISH PROVISION STORES</td><td>West</td><td>WhatsApp</td><td><span class="b bg-y">Price offered</span></td><td>—</td><td>04-Feb-26</td><td>18-Feb-26</td><td>Hitesh</td></tr>
+          </table>
+          <div class="info"><div class="nt">DRM agenda – Daily call report</div>Built from <b>Log call</b> entries (not Excel upload as primary). HOD reviews customer-wise updates from last meeting to working date.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== ENQUIRIES LIST ========== -->
+    <section class="view" id="view-enquiries">
+      <div class="breadcrumb">CRM / <b>Enquiries</b> <span class="src capture" style="margin-left:8px">Phase 1 capture</span></div>
+      <div class="card">
+        <div class="card-h">Enquiry Tracker <span class="wf">WIREFRAME v3</span></div>
+        <div class="card-b">
+          <div class="row" style="justify-content:space-between;margin-bottom:10px">
+            <div class="filters" style="margin:0">
+              <div><span class="fl">Status</span><select class="in sel"><option>All open</option><option>Released</option><option>Lost</option><option>Drop</option><option>All</option></select></div>
+              <div><span class="fl">Country / Zone</span><select class="in sel"><option>All</option><option>SAUDI ARABIA</option><option>JORDAN</option></select></div>
+              <div><span class="fl">From</span><div class="in">01-11-2026</div></div>
+              <div><span class="fl">To</span><div class="in">03-12-2026</div></div>
+            </div>
+            <div class="row">
+              <a class="btn btn-g" href="#enquiry-create">+ Create Enquiry</a>
+              <span class="btn btn-o" onclick="toast('Excel export (wireframe)')">Export Excel</span>
+            </div>
+          </div>
+          <table class="t">
+            <tr>
+              <th>#</th><th>Enquiry Date</th><th>Mode</th><th>Country</th><th>Customer</th><th>Type</th>
+              <th>Material</th><th>Qty MT</th><th>Quoted</th><th>Curr</th><th>Follow-up</th><th>Final Status</th><th></th>
+            </tr>
+            <tr class="clickable" onclick="go('enquiry-detail')">
+              <td>1</td><td>20-11-2026</td><td>Chat</td><td>SAUDI ARABIA</td><td>TAM House</td><td><span class="b bg-b">Existing</span></td>
+              <td>Lecithin Liquid (S) HD 250 KG</td><td class="num">24</td><td class="num">1,375</td><td>USD</td><td>03-12-2026</td><td><span class="b bg-a">In Negotiation</span></td>
+              <td><a href="#enquiry-detail">Open</a></td>
+            </tr>
+            <tr>
+              <td>2</td><td>12-11-2026</td><td>Chat</td><td>SAUDI ARABIA</td><td>Universal Cold Stores</td><td><span class="b bg-b">Existing</span></td>
+              <td>Nutrimax SPC-65</td><td class="num">20</td><td class="num">1,650</td><td>USD</td><td>—</td><td><span class="b bg-k">Drop</span></td>
+              <td><a href="#enquiry-detail">Open</a></td>
+            </tr>
+            <tr>
+              <td>3</td><td>12-11-2026</td><td>Mail</td><td>JORDAN</td><td>QWENKA</td><td><span class="b bg-b">Existing</span></td>
+              <td>Lecithin Liquid (S) HD 250 KG</td><td class="num">16</td><td class="num">1,390</td><td>USD</td><td>03-12-2026</td><td><span class="b bg-b">Open</span></td>
+              <td><a href="#enquiry-detail">Open</a></td>
+            </tr>
+            <tr>
+              <td>4</td><td>08-11-2026</td><td>Call</td><td>SAUDI ARABIA</td><td>Al Watania</td><td><span class="b bg-t">New</span></td>
+              <td>Nutrimax SPC-65</td><td class="num">10</td><td class="num">1,680</td><td>USD</td><td>05-12-2026</td><td><span class="b bg-p">Sample Pending</span></td>
+              <td><a href="#enquiry-detail">Open</a></td>
+            </tr>
+            <tr>
+              <td>5</td><td>05-11-2026</td><td>Mail</td><td>UAE</td><td>Gulf Protein</td><td><span class="b bg-b">Existing</span></td>
+              <td>Lecithin Powder Feed</td><td class="num">5</td><td class="num">2,100</td><td>USD</td><td>—</td><td><span class="b bg-g">Released for Order</span></td>
+              <td><a href="#enquiry-detail">Open</a></td>
+            </tr>
+            <tr>
+              <td>6</td><td>02-11-2026</td><td>Chat</td><td>KUWAIT</td><td>Al-Sayer</td><td><span class="b bg-b">Existing</span></td>
+              <td>Lecithin Liquid (S) HD 250 KG</td><td class="num">12</td><td class="num">1,360</td><td>USD</td><td>—</td><td><span class="b bg-r">Lost</span></td>
+              <td><a href="#enquiry-detail">Open</a></td>
+            </tr>
+          </table>
+          <div class="note">
+            <div class="nt">Module #2 – Enquiry Management (Phase 1)</div>
+            Manual create after mail / WhatsApp / call / visit. Customer does not enter the app.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CREATE ENQUIRY ========== -->
+    <section class="view" id="view-enquiry-create">
+      <div class="breadcrumb"><a href="#enquiries">Enquiries</a> / <b>Create</b></div>
+      <div class="card">
+        <div class="card-h">Create Enquiry <span class="wf">WIREFRAME v3</span></div>
+        <div class="card-b">
+          <div class="okbox">Sales already received the demand outside the app. This screen only registers it for conversion tracking.</div>
+          <div class="sec">1. Enquiry capture</div>
+          <div class="g g-4">
+            <div><span class="fl">Enquiry Date <span class="req">*</span></span><div class="in">03-12-2026</div></div>
+            <div><span class="fl">Mode of Enquiry <span class="req">*</span></span>
+              <select class="in sel"><option>Chat (WhatsApp)</option><option>Mail</option><option>Call</option><option>Visit</option><option>Website / other</option></select>
+            </div>
+            <div><span class="fl">Sales Office <span class="req">*</span></span><div class="in ro">ME</div></div>
+            <div><span class="fl">Country <span class="req">*</span></span><select class="in sel"><option>SAUDI ARABIA</option><option>JORDAN</option><option>UAE</option><option>KUWAIT</option></select></div>
+          </div>
+          <div class="g g-3" style="margin-top:10px">
+            <div><span class="fl">Customer name <span class="req">*</span></span><div class="in">TAM House</div></div>
+            <div><span class="fl">Customer Type <span class="req">*</span></span><select class="in sel"><option>Existing</option><option>New</option><option>Lost</option></select></div>
+            <div><span class="fl">Source note (optional)</span><div class="in">WhatsApp from buyer – RFQ</div></div>
+          </div>
+          <div class="sec">2. Product &amp; quote</div>
+          <div class="g g-4">
+            <div><span class="fl">Material <span class="req">*</span></span><select class="in sel"><option>Lecithin Liquid (S) HD 250 KG</option><option>Nutrimax SPC-65</option><option>Lecithin Powder Feed</option></select></div>
+            <div><span class="fl">Qty (MT) <span class="req">*</span></span><div class="in">24</div></div>
+            <div><span class="fl">Quoted price / MT <span class="req">*</span></span><div class="in">1375</div></div>
+            <div><span class="fl">Currency <span class="req">*</span></span><select class="in sel"><option>USD</option><option>EUR</option></select></div>
+          </div>
+          <div class="g g-3" style="margin-top:10px">
+            <div><span class="fl">Offer valid till</span><div class="in">10-12-2026</div></div>
+            <div><span class="fl">Target response date</span><div class="in ro">04-12-2026 (Enquiry + 1 day)</div></div>
+            <div><span class="fl">Value (auto)</span><div class="in ro">33,000 USD</div></div>
+          </div>
+          <div class="sec">3. First remark</div>
+          <div class="in ta">Shared initial quote 1375 USD/MT for 24 MT. Awaiting counter.</div>
+          <div class="row" style="margin-top:14px">
+            <a class="btn btn-g btn-lg" href="#enquiry-detail" onclick="toast('Enquiry saved (wireframe)')">Save Enquiry</a>
+            <a class="btn btn-grey" href="#enquiries">Cancel</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== ENQUIRY DETAIL ========== -->
+    <section class="view" id="view-enquiry-detail">
+      <div class="breadcrumb"><a href="#enquiries">Enquiries</a> / <b>TAM House – Lecithin</b></div>
+      <div class="card">
+        <div class="card-h">Enquiry Detail – TAM House / Lecithin <span class="wf">WIREFRAME v3</span></div>
+        <div class="card-b">
+          <div class="row" style="margin-bottom:10px">
+            <span class="b bg-a">In Negotiation</span>
+            <span class="chip">Chat</span><span class="chip">Existing</span><span class="chip">ME</span>
+            <span style="margin-left:auto" class="row">
+              <span class="btn btn-g" onclick="openCloseModal()">Update final status</span>
+              <a class="btn btn-o" href="#enquiries">Back to list</a>
+            </span>
+          </div>
+          <div class="g g-2">
+            <div class="panel">
+              <div class="panel-h">Enquiry summary</div>
+              <div class="panel-b">
+                <div class="g g-2">
+                  <div><div class="hint">Enquiry Date</div><b>20-11-2026</b></div>
+                  <div><div class="hint">Customer</div><b>TAM House</b></div>
+                  <div><div class="hint">Country</div><b>SAUDI ARABIA</b></div>
+                  <div><div class="hint">Material</div><b>Lecithin Liquid (S) HD 250 KG</b></div>
+                  <div><div class="hint">Quoted</div><b>1,375 USD / MT × 24 MT = 33,000</b></div>
+                  <div><div class="hint">Offer Valid Till</div><b>05-12-2026</b></div>
+                  <div><div class="hint">Customer target price</div><b>1,340 USD</b></div>
+                  <div><div class="hint">Next follow-up</div><b>03-12-2026</b></div>
+                </div>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-h">Add follow-up</div>
+              <div class="panel-b">
+                <div class="g g-2">
+                  <div><span class="fl">Follow-up date</span><div class="in">03-12-2026</div></div>
+                  <div><span class="fl">Working status</span>
+                    <select class="in sel"><option>In Negotiation</option><option>Open</option><option>Sample Pending</option></select>
+                  </div>
+                </div>
+                <div style="margin-top:8px"><span class="fl">Remarks</span><div class="in ta">Customer asked for 1340. Revised offer 1360 sent.</div></div>
+                <div class="row" style="margin-top:8px"><span class="btn btn-g" onclick="toast('Follow-up added (wireframe)')">Save follow-up</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="panel" style="margin-top:12px">
+            <div class="panel-h">Activity timeline</div>
+            <div class="panel-b">
+              <div class="timeline">
+                <div class="ev"><b>28-11-2026</b> – Counter at 1340 USD. Revised offer 1360 sent.<div class="hint">A. Sharma</div></div>
+                <div class="ev"><b>22-11-2026</b> – Customer reviewing with purchase team.<div class="hint">A. Sharma</div></div>
+                <div class="ev"><b>20-11-2026</b> – Enquiry logged (Chat). Quote 1375 USD shared.<div class="hint">A. Sharma</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CONVERSION ========== -->
+    <section class="view" id="view-conversion">
+      <div class="breadcrumb">CRM / <b>Conversion dashboard</b></div>
+      <div class="card">
+        <div class="card-h">Enquiry → Conversion Ratio <span class="wf">WIREFRAME v3</span></div>
+        <div class="card-b">
+          <div class="g g-5">
+            <div class="kpi"><div class="v">18</div><div class="l">Total enquiries</div></div>
+            <div class="kpi"><div class="v c-g">8</div><div class="l">Released</div></div>
+            <div class="kpi"><div class="v c-r">3</div><div class="l">Lost</div></div>
+            <div class="kpi"><div class="v c-k">2</div><div class="l">Drop</div></div>
+            <div class="kpi"><div class="v c-g">44%</div><div class="l">Conversion %</div></div>
+          </div>
+          <div class="g g-2" style="margin-top:14px">
+            <div class="panel">
+              <div class="panel-h">By country</div>
+              <div class="panel-b">
+                <table class="t">
+                  <tr><th>Country</th><th>Total</th><th>Released</th><th>Lost</th><th>Conv %</th></tr>
+                  <tr><td>SAUDI ARABIA</td><td>10</td><td>5</td><td>2</td><td>50%</td></tr>
+                  <tr><td>JORDAN</td><td>4</td><td>2</td><td>0</td><td>50%</td></tr>
+                  <tr><td>UAE</td><td>3</td><td>1</td><td>1</td><td>33%</td></tr>
+                </table>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-h">Lost reasons</div>
+              <div class="panel-b">
+                <table class="t">
+                  <tr><th>Reason</th><th>Count</th></tr>
+                  <tr><td>Price</td><td>2</td></tr>
+                  <tr><td>Payment term</td><td>1</td></tr>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== MASTERS ========== -->
+    <section class="view" id="view-masters">
+      <div class="breadcrumb">CRM / <b>Team &amp; masters</b></div>
+      <div class="card">
+        <div class="card-h">Team &amp; masters <span class="wf">WIREFRAME v3</span></div>
+        <div class="card-b">
+          <div class="row" style="margin-bottom:10px">
+            <span class="chip">Response codes</span><span class="chip grey">Calling frequency</span><span class="chip grey">Materials</span><span class="chip grey">Lost reasons</span><span class="chip grey">Zones</span>
+          </div>
+          <div class="sec">Customer response codes (for Log call)</div>
+          <table class="t">
+            <tr><th>Response</th><th>Typical use</th><th>Active</th></tr>
+            <tr><td>High Price</td><td>Price objection</td><td>Yes</td></tr>
+            <tr><td>Price offered</td><td>Quote shared</td><td>Yes</td></tr>
+            <tr><td>Order Booked</td><td>Converted on call cycle</td><td>Yes</td></tr>
+            <tr><td>No Requirement</td><td>No buy now</td><td>Yes</td></tr>
+            <tr><td>Enquiry</td><td>Leads to Enquiry Tracker</td><td>Yes</td></tr>
+            <tr><td>Sample booked</td><td>Sample discussion</td><td>Yes</td></tr>
+          </table>
+          <div class="hint" style="margin-top:8px">Also: materials / countries / lost reasons for Enquiry module (same as before).</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== REPORTS HUB ========== -->
+    <section class="view" id="view-reports">
+      <div class="breadcrumb">CRM / <b>Reports hub</b></div>
+      <div class="card">
+        <div class="card-h">Phase 1 reports pack <span class="wf">WIREFRAME v3</span></div>
+        <div class="card-b">
+          <div class="g g-3">
+            <a class="panel" href="#call-report" style="text-decoration:none;color:inherit">
+              <div class="panel-h">Call report <span class="src capture">App</span></div>
+              <div class="panel-b">From logged calls – DRM daily call report.</div>
+            </a>
+            <a class="panel" href="#conversion" style="text-decoration:none;color:inherit">
+              <div class="panel-h">Enquiry conversion <span class="src capture">App</span></div>
+              <div class="panel-b">Conversion %, pipeline, lost reasons.</div>
+            </a>
+            <a class="panel" href="#orders" style="text-decoration:none;color:inherit">
+              <div class="panel-h">Orders booked <span class="src sap">SAP</span></div>
+              <div class="panel-b">Read-only – no capture in CRM.</div>
+            </a>
+            <a class="panel" href="#contracts" style="text-decoration:none;color:inherit">
+              <div class="panel-h">Sales contracts – PO pending <span class="src sap">SAP</span></div>
+              <div class="panel-b">DRM agenda – contracts awaiting PO.</div>
+            </a>
+            <a class="panel" href="#outstanding" style="text-decoration:none;color:inherit">
+              <div class="panel-h">Outstanding <span class="src sap">SAP</span></div>
+              <div class="panel-b">AR / overdue for DRM discussion.</div>
+            </a>
+            <a class="panel" href="#targets" style="text-decoration:none;color:inherit">
+              <div class="panel-h">Target vs Actual <span class="src sap">SAP</span></div>
+              <div class="panel-b">WRM / FRM product &amp; customer gaps.</div>
+            </a>
+            <a class="panel" href="#competitor" style="text-decoration:none;color:inherit">
+              <div class="panel-h">Competitor <span class="src upload">Upload</span></div>
+              <div class="panel-b">Monthly cleaned file → view tables.</div>
+            </a>
+            <div class="panel" style="opacity:.75">
+              <div class="panel-h">Material production <span class="src p2">Not in CRM</span></div>
+              <div class="panel-b">DRM discussion only – plant / SAP outside this app.</div>
+            </div>
+            <div class="panel" style="opacity:.75">
+              <div class="panel-h">Logistics &amp; freight <span class="src p2">Not in CRM</span></div>
+              <div class="panel-b">DRM discussion only – not a CRM module.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-orders">
+      <div class="breadcrumb"><a href="#reports">Reports</a> / <b>Orders booked</b> <span class="src sap" style="margin-left:8px">SAP</span></div>
+      <div class="card"><div class="card-h">Orders booked <span class="wf">WIREFRAME v3</span></div>
+        <div class="card-b">
+          <table class="t">
+            <tr><th>SO Date</th><th>Customer</th><th>Material</th><th>Qty MT</th><th>Value</th><th>Status</th></tr>
+            <tr><td>18-11-2026</td><td>Gulf Protein</td><td>Lecithin Powder Feed</td><td class="num">5</td><td class="num">10,500</td><td><span class="b bg-g">Booked</span></td></tr>
+            <tr><td>10-11-2026</td><td>TAM House</td><td>Lecithin Liquid HD</td><td class="num">20</td><td class="num">27,000</td><td><span class="b bg-g">Booked</span></td></tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-contracts">
+      <div class="breadcrumb"><a href="#reports">Reports</a> / <b>Sales contracts – PO pending</b> <span class="src sap" style="margin-left:8px">SAP</span></div>
+      <div class="card"><div class="card-h">Sales contracts – PO yet to be received <span class="wf">WIREFRAME v3</span></div>
+        <div class="card-b">
+          <table class="t">
+            <tr><th>Contract / Quote ref</th><th>Customer</th><th>Material</th><th>Qty MT</th><th>Agreed price</th><th>Pending since</th></tr>
+            <tr><td>SC-2026-118</td><td>QWENKA</td><td>Lecithin Liquid HD</td><td class="num">16</td><td>1,390 USD</td><td>12-11-2026</td></tr>
+            <tr><td>SC-2026-121</td><td>Al Watania</td><td>Nutrimax SPC-65</td><td class="num">10</td><td>1,680 USD</td><td>20-11-2026</td></tr>
+          </table>
+          <div class="info"><div class="nt">DRM agenda #5</div>Report only from SAP / order cycle – no re-keying in CRM.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-outstanding">
+      <div class="breadcrumb"><a href="#reports">Reports</a> / <b>Outstanding</b> <span class="src sap" style="margin-left:8px">SAP</span></div>
+      <div class="card"><div class="card-h">Customer outstanding <span class="wf">WIREFRAME v3</span></div>
+        <div class="card-b">
+          <table class="t">
+            <tr><th>Customer</th><th>Overdue days</th><th>Amount</th><th>Payment term</th></tr>
+            <tr><td>QWENKA</td><td>18</td><td class="num">12,400</td><td>CAD 60</td></tr>
+            <tr><td>Universal Cold Stores</td><td>7</td><td class="num">8,200</td><td>CAD 45</td></tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-targets">
+      <div class="breadcrumb"><a href="#reports">Reports</a> / <b>Target vs Actual</b> <span class="src sap" style="margin-left:8px">SAP</span></div>
+      <div class="card"><div class="card-h">Target vs Actual <span class="wf">WIREFRAME v3</span></div>
+        <div class="card-b">
+          <table class="t">
+            <tr><th>Product group</th><th>Target MT</th><th>Actual MT</th><th>GIT</th><th>Gap</th><th>Ach %</th></tr>
+            <tr><td>Lecithin</td><td class="num">120</td><td class="num">86</td><td class="num">12</td><td class="num c-r">-22</td><td>72%</td></tr>
+            <tr><td>Protein / SPC</td><td class="num">80</td><td class="num">61</td><td class="num">8</td><td class="num c-r">-11</td><td>76%</td></tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-competitor">
+      <div class="breadcrumb"><a href="#reports">Reports</a> / <b>Competitor</b> <span class="src upload" style="margin-left:8px">Upload</span></div>
+      <div class="card"><div class="card-h">Competitor analysis – view <span class="wf">WIREFRAME v3</span></div>
+        <div class="card-b">
+          <div class="row" style="margin-bottom:10px">
+            <span class="btn btn-o" onclick="toast('Upload monthly file (wireframe)')">Upload monthly file</span>
+          </div>
+          <table class="t">
+            <tr><th>Country</th><th>Product cat.</th><th>Sonic share %</th><th>Top competitor</th><th>Comp. share %</th></tr>
+            <tr><td>SAUDI ARABIA</td><td>Lecithin</td><td>28%</td><td>Competitor A</td><td>34%</td></tr>
+            <tr><td>UAE</td><td>Protein</td><td>22%</td><td>Competitor B</td><td>31%</td></tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== DRM ========== -->
+    <section class="view" id="view-drm">
+      <div class="breadcrumb">CRM / <b>DRM Review</b></div>
+      <div class="card">
+        <div class="card-h">Daily Review Meeting pack <span class="wf">WIREFRAME v3</span></div>
+        <div class="card-b">
+          <div class="okbox">Phase 1 DRM uses <b>Call report</b> + <b>Enquiry tracking</b> + SAP report widgets. Action Log / production / logistics = discussion or Phase 2.</div>
+          <div class="g g-3" style="margin-top:12px">
+            <a class="panel" href="#call-report" style="text-decoration:none;color:inherit"><div class="panel-h">1. Daily call report</div><div class="panel-b">From Customers &amp; calling logs.</div></a>
+            <a class="panel" href="#orders" style="text-decoration:none;color:inherit"><div class="panel-h">2. Orders booked</div><div class="panel-b">SAP.</div></a>
+            <a class="panel" href="#enquiries" style="text-decoration:none;color:inherit"><div class="panel-h">3. Enquiry tracking</div><div class="panel-b">Conversion support.</div></a>
+            <a class="panel" href="#contracts" style="text-decoration:none;color:inherit"><div class="panel-h">4. Sales contracts – PO pending</div><div class="panel-b">SAP report.</div></a>
+            <a class="panel" href="#outstanding" style="text-decoration:none;color:inherit"><div class="panel-h">5. Customer outstanding</div><div class="panel-b">SAP.</div></a>
+            <a class="panel" href="#conversion" style="text-decoration:none;color:inherit"><div class="panel-h">6. Conversion snapshot</div><div class="panel-b">Enquiry KPIs.</div></a>
+            <div class="panel" style="opacity:.7"><div class="panel-h">Action Log review <span class="src p2">Phase 2</span></div><div class="panel-b">Not in 4-week build.</div></div>
+            <div class="panel" style="opacity:.7"><div class="panel-h">Material production</div><div class="panel-b">Outside CRM – meeting only.</div></div>
+            <div class="panel" style="opacity:.7"><div class="panel-h">Logistics &amp; freight</div><div class="panel-b">Outside CRM – meeting only.</div></div>
+            <div class="panel" style="opacity:.7"><div class="panel-h">New customer development <span class="src p2">Phase 2</span></div><div class="panel-b">Full NBD later; New type on enquiry in P1.</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== QUOTATIONS LIST ========== -->
+    <section class="view" id="view-quotations">
+      <div class="breadcrumb">CRM / <b>Quotation builder</b> <span class="src capture" style="margin-left:8px">Phase 1</span></div>
+      <div class="card">
+        <div class="card-h">Quotation builder <span class="wf">WIREFRAME v3</span></div>
+        <div class="card-b">
+          <p class="subhead">Build priced quotations from the material master, see the last price offered to the customer on every line, and track each quote to acceptance. Sending or accepting a quote updates its enquiry.</p>
+          <div class="g g-4" style="margin-bottom:12px">
+            <div class="kpi"><div class="v">2</div><div class="l">quotations</div></div>
+            <div class="kpi"><div class="v c-a">1</div><div class="l">sent, awaiting reply</div></div>
+            <div class="kpi"><div class="v c-r">0</div><div class="l">sent quotes expiring in 3 days</div></div>
+            <div class="kpi"><div class="v c-g">50%</div><div class="l">win rate · ₹ 33,000 accepted</div></div>
+          </div>
+          <div class="row" style="justify-content:space-between;margin-bottom:10px">
+            <div class="filters" style="margin:0">
+              <div style="min-width:180px"><span class="fl">Search</span><input class="in" placeholder="Search number or customer"></div>
+              <div><span class="fl">Status</span><select class="in sel"><option>All statuses</option><option>Draft</option><option>Sent</option><option>Accepted</option><option>Rejected / expired</option></select></div>
+            </div>
+            <a class="btn btn-g" href="#quotation-detail">New quotation</a>
+          </div>
+          <table class="t">
+            <tr><th>Quotation</th><th>Date</th><th>Customer</th><th>Items</th><th>Value</th><th>Valid till</th><th>Status</th><th></th></tr>
+            <tr class="clickable" onclick="go('quotation-detail')">
+              <td><b>SBE/QT/26-27/0002</b></td><td>07-Dec-26</td><td>TAM House<div class="hint">Export · CIF</div></td>
+              <td>1</td><td class="num">33,000 USD</td><td>14-Dec-26</td><td><span class="b bg-k">Draft</span></td>
+              <td><a href="#quotation-detail">Open</a></td>
+            </tr>
+            <tr class="clickable" onclick="go('quotation-detail')">
+              <td><b>SBE/QT/26-27/0001</b></td><td>05-Dec-26</td><td>Gulf Protein<div class="hint">Domestic · Ex-works</div></td>
+              <td>2</td><td class="num">₹ 1,10,250</td><td>12-Dec-26</td><td><span class="b bg-b">Sent</span></td>
+              <td><a href="#quotation-detail">Open</a></td>
+            </tr>
+          </table>
+          <div class="note">
+            <div class="nt">Link to Enquiry</div>
+            Creating / sending / accepting a quotation can update the related enquiry (quoted price, offer validity, Released when accepted). Last booked / offered price shown on each line (module #7 support).
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== QUOTATION DETAIL ========== -->
+    <section class="view" id="view-quotation-detail">
+      <div class="breadcrumb"><a href="#quotations">Quotations</a> / <b>SBE/QT/26-27/0002</b></div>
+      <div class="card">
+        <div class="card-h">
+          SBE/QT/26-27/0002 &nbsp;<span class="b bg-k">Draft</span>
+          <span class="wf">WIREFRAME v3</span>
+        </div>
+        <div class="card-b">
+          <div class="row" style="justify-content:flex-end;margin-bottom:10px">
+            <span class="btn btn-o" onclick="toast('Draft saved (wireframe)')">Save draft</span>
+            <span class="btn btn-g" onclick="toast('Marked as sent (wireframe)')">Mark as sent</span>
+          </div>
+
+          <div class="sec">Customer &amp; terms</div>
+          <div class="g g-2">
+            <div style="grid-column:1/-1"><span class="fl">Customer <span class="req">*</span></span>
+              <select class="in sel"><option>TAM House</option><option>Gulf Protein</option><option>Choose customer</option></select>
+            </div>
+            <div><span class="fl">Kind attention</span><div class="in">Purchase Manager</div></div>
+            <div><span class="fl">Market</span><select class="in sel"><option>Export</option><option>Domestic</option></select></div>
+            <div><span class="fl">Quotation date</span><div class="in">07-12-2026</div></div>
+            <div><span class="fl">Valid till</span><div class="in">14-12-2026</div></div>
+            <div><span class="fl">Currency</span><select class="in sel"><option>USD</option><option>INR</option><option>EUR</option></select></div>
+            <div><span class="fl">Incoterm / basis</span><select class="in sel"><option>CIF</option><option>Ex-works</option><option>FOB</option><option>CFR</option></select></div>
+            <div><span class="fl">Delivery place</span><div class="in">Jeddah</div></div>
+            <div><span class="fl">Payment terms</span><div class="in">CAD 60 days</div></div>
+            <div><span class="fl">Packing</span><div class="in">250 KG HD drums</div></div>
+            <div><span class="fl">Delivery / shipment</span><div class="in">Within 15 days of PO</div></div>
+            <div><span class="fl">Linked enquiry (optional)</span><select class="in sel"><option>ENQ-2026-014 · TAM House · Lecithin</option><option>— None —</option></select></div>
+          </div>
+
+          <div class="sec">Line items</div>
+          <div class="hint" style="margin-bottom:8px">Pick material from master. Last price offered / booked to this customer shown for reference.</div>
+          <table class="t" style="margin-bottom:8px">
+            <tr><th>#</th><th>Product</th><th>Qty</th><th>UOM</th><th>Rate / unit</th><th>Amount</th><th>Last offered</th><th></th></tr>
+            <tr>
+              <td>1</td><td>Lecithin Liquid (S) HD 250 KG</td><td class="num">24</td><td>MT</td><td class="num">1,375</td><td class="num">33,000</td>
+              <td class="num">1,360 USD <span class="hint">(10-Nov)</span></td><td><span class="linkish">Remove</span></td>
+            </tr>
+          </table>
+          <div class="line-add">
+            <div><span class="fl">Material</span><div class="in">Code or description — pick material</div></div>
+            <div><span class="fl">Qty</span><div class="in">0</div></div>
+            <div><span class="fl">UOM</span><select class="in sel"><option>MT</option><option>KG</option><option>Drum</option></select></div>
+            <div><span class="fl">Rate / unit</span><div class="in">0</div></div>
+            <div><span class="fl">Amount</span><div class="in ro">0</div></div>
+            <div><span class="fl">&nbsp;</span><span class="btn btn-o">Add line</span></div>
+          </div>
+
+          <div class="g g-2" style="margin-top:14px">
+            <div>
+              <div class="sec">Notes &amp; terms</div>
+              <div class="in ta">Prices are subject to change without notice after the validity date. Taxes as applicable at the time of dispatch.</div>
+            </div>
+            <div>
+              <div class="sec">Totals</div>
+              <div class="totals-box">
+                <div class="tr"><span>Sub-total</span><span>33,000 USD</span></div>
+                <div class="tr"><span>GST / tax %</span><span><select class="in sel" style="width:70px;display:inline-block;height:26px"><option>0</option><option>5</option><option>12</option><option>18</option></select> &nbsp; 0</span></div>
+                <div class="tr"><span>Freight / other</span><span><input class="in" style="width:90px;display:inline-block;height:26px;text-align:right" value="0"></span></div>
+                <div class="tr tot"><span>Total</span><span>33,000 USD</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sec">Preview <span class="btn btn-o btn-sm" style="margin-left:8px" onclick="toast('Copied as text (wireframe)')">Copy as text</span></div>
+          <div class="quote-preview">
+            <div class="qh">
+              <div>
+                <div class="co-name">Sonic Biochem Extractions Ltd.</div>
+                <div class="hint">Industrial Sales · Indore, Madhya Pradesh</div>
+              </div>
+              <div style="text-align:right">
+                <div class="doc-t">QUOTATION</div>
+                <div><b>SBE/QT/26-27/0002</b></div>
+                <div class="hint">Date: 07-Dec-26 · Valid till: 14-Dec-26</div>
+              </div>
+            </div>
+            <div style="margin-bottom:10px"><b>To:</b> TAM House<br><span class="hint">Kind attn: Purchase Manager · CIF Jeddah · CAD 60 days</span></div>
+            <table class="t">
+              <tr><th>#</th><th>Product</th><th>Qty</th><th>Rate</th><th>Amount</th></tr>
+              <tr><td>1</td><td>Lecithin Liquid (S) HD 250 KG</td><td class="num">24 MT</td><td class="num">1,375 USD</td><td class="num">33,000</td></tr>
+            </table>
+            <div style="display:flex;justify-content:flex-end;margin-top:8px">
+              <div style="min-width:200px">
+                <div class="tr" style="display:flex;justify-content:space-between"><span>Sub-total</span><span>33,000</span></div>
+                <div class="tr" style="display:flex;justify-content:space-between"><span>Tax</span><span>0</span></div>
+                <div class="tr" style="display:flex;justify-content:space-between;font-weight:800"><span>Total</span><span>33,000 USD</span></div>
+              </div>
+            </div>
+            <div class="hint" style="margin-top:12px">Terms: CIF · Payment: CAD 60 days · Packing: 250 KG HD drums · Delivery: Within 15 days of PO</div>
+            <div class="hint">Prices are subject to change without notice after the validity date. Taxes as applicable at the time of dispatch.</div>
+            <div style="margin-top:14px"><b>For Sonic Biochem Extractions Ltd.</b><br><span class="hint">— Hitesh (ISE)</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== MARKETING CAMPAIGNS ========== -->
+    <section class="view" id="view-campaigns">
+      <div class="breadcrumb">CRM / <b>Marketing campaigns</b> <span class="src capture" style="margin-left:8px">Phase 1</span></div>
+      <div class="card">
+        <div class="card-h">Marketing campaigns <span class="wf">WIREFRAME v3</span></div>
+        <div class="card-b">
+          <p class="subhead">Plan mailers, WhatsApp broadcasts, price circulars, launches and exhibitions. Build the audience from customers and leads, track every recipient’s response, and see the enquiries each campaign brings in.</p>
+          <div class="g g-4" style="margin-bottom:12px">
+            <div class="kpi"><div class="v">1</div><div class="l">campaigns running</div></div>
+            <div class="kpi"><div class="v c-b">26</div><div class="l">contacts reached</div></div>
+            <div class="kpi"><div class="v c-a">12%</div><div class="l">response rate</div></div>
+            <div class="kpi"><div class="v c-g">3</div><div class="l">enquiries from campaigns</div></div>
+          </div>
+          <div class="row" style="justify-content:flex-end;margin-bottom:10px">
+            <span class="btn btn-g" onclick="openModal('campaignModal')">New campaign</span>
+          </div>
+          <table class="t">
+            <tr><th>Campaign</th><th>Type</th><th>Status</th><th>Start</th><th>End</th><th>Recipients</th><th>Enquiries</th><th>Owner</th><th></th></tr>
+            <tr>
+              <td><b>Sunflower lecithin powder launch — pharma</b></td>
+              <td>Email mailer</td><td><span class="b bg-g">Running</span></td>
+              <td>07-Dec-26</td><td>06-Jan-27</td><td class="num">26</td><td class="num">3</td><td>Hitesh</td>
+              <td><span class="linkish" onclick="openModal('campaignModal')">Open</span></td>
+            </tr>
+            <tr>
+              <td><b>Fi India 2026 – booth follow-up</b></td>
+              <td>Exhibition</td><td><span class="b bg-b">Planned</span></td>
+              <td>15-Jan-27</td><td>20-Jan-27</td><td class="num">0</td><td class="num">0</td><td>Hitesh</td>
+              <td><span class="linkish" onclick="openModal('campaignModal')">Open</span></td>
+            </tr>
+          </table>
+          <div class="note">
+            <div class="nt">Audience &amp; outcomes</div>
+            Audience from Active customers / Prospects / Open leads, filtered by zone &amp; VA. Responses can create or link <b>Enquiries</b>. Message supports merge tag <code>{name}</code>.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== FLOW ========== -->
+    <section class="view" id="view-flow">
+      <div class="breadcrumb">Guide / <b>Process flow</b></div>
+      <div class="card">
+        <div class="card-h">Phase 1 capture flows <span class="wf">WIREFRAME v3</span></div>
+        <div class="card-b">
+          <div class="g g-2">
+            <div class="panel">
+              <div class="panel-h">A. Customer Calling Update</div>
+              <div class="panel-b">
+                Sales maintains customer list with <b>calling frequency</b>.<br><br>
+                On due / overdue → <b>Log call</b> (mode, response, product, next call).<br><br>
+                Feeds <b>Call report</b> for DRM.<br><br>
+                If response = Enquiry / RFQ → also create row in <a href="#enquiry-create">Enquiry Tracker</a>.
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-h">B. Enquiry conversion</div>
+              <div class="panel-b">
+                Demand arrives via mail / WhatsApp / call / visit (outside app).<br><br>
+                Sales <a href="#enquiry-create">creates enquiry</a> → follow-up → Released / Lost / Drop.<br><br>
+                HOD reviews on <a href="#conversion">Conversion dashboard</a> / DRM.
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-h">C. Quotation builder</div>
+              <div class="panel-b">
+                Build quote from material master → draft → <b>Mark as sent</b> → Accepted / Rejected.<br><br>
+                Shows <b>last price offered/booked</b> per line.<br><br>
+                Can link to / update related <a href="#enquiries">Enquiry</a>.
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-h">D. Marketing campaigns</div>
+              <div class="panel-b">
+                Plan Email / WhatsApp / Exhibition / price circular.<br><br>
+                Select audience (customers / prospects / leads by zone &amp; VA).<br><br>
+                Track responses → resulting <a href="#enquiries">Enquiries</a>.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SCOPE ========== -->
+    <section class="view" id="view-scope">
+      <div class="breadcrumb">Guide / <b>Phase 1 scope</b></div>
+      <div class="card">
+        <div class="card-h">Phase 1 vs Phase 2 (v3 plan) <span class="wf">WIREFRAME v3</span></div>
+        <div class="card-b">
+          <div class="g g-2">
+            <div class="panel">
+              <div class="panel-h" style="background:#e8f5e9">PHASE 1 – build now</div>
+              <div class="panel-b">
+                <ul>
+                  <li><b>#1 Customer Calling Update</b> – list, Add customer, Log call, Call report</li>
+                  <li><b>#2 Enquiry Management</b> + conversion ratio + detail dashboard</li>
+                  <li><b>Quotation builder</b> – list, draft/send, line items, last price, preview, link to enquiry</li>
+                  <li><b>Marketing campaigns</b> – plan mailer/WhatsApp/exhibition, audience, track enquiries</li>
+                  <li>Today worklist · DRM pack links</li>
+                  <li>SAP/Excel reports: orders, PO-pending, outstanding, targets, competitor upload</li>
+                  <li>Light follow-up reminders (#14 / #16 partial)</li>
+                </ul>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-h" style="background:#fce4ec">PHASE 2 – later</div>
+              <div class="panel-b">
+                <ul>
+                  <li>#3 New Business Development (full)</li>
+                  <li>#5 Credit auto lock · #6 Birthday automation</li>
+                  <li>#9 Full visit mgmt · #10 Sample management</li>
+                  <li>#12 Feedback analysis · #13 Customer 360</li>
+                  <li>Action Log &amp; meetings (full)</li>
+                  <li>Material production / Logistics UIs inside CRM</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="note" style="margin-top:12px">
+            <div class="nt">Theme note</div>
+            Document Tracker look (green header, light CRM menu). Quotation &amp; Campaign <b>fields</b> from client Phase 1 images — not their dark-sidebar theme.
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<div class="foot">Copyright © Sonic Biochem — Document Tracker CRM Phase 1 wireframes v3 · For discussion</div>
+
+<!-- Log call modal – fields from client image -->
+<div class="modal-bg" id="logCallModal">
+  <div class="modal">
+    <div class="modal-h">Log a customer call <button type="button" onclick="closeModal('logCallModal')">×</button></div>
+    <div class="modal-b">
+      <div class="g g-2">
+        <div style="grid-column:1/-1"><span class="fl">Customer <span class="req">*</span></span>
+          <select class="in sel" id="logCallCustomer">
+            <option value="">Choose customer</option>
+            <option>Amit Food</option>
+            <option>ASHISH PROVISION STORES</option>
+            <option>MILTOP EXPORTS</option>
+            <option>Shree Traders</option>
+            <option>TAM House</option>
+          </select>
+        </div>
+        <div><span class="fl">Date <span class="req">*</span></span><div class="in">03-12-2026</div></div>
+        <div><span class="fl">Mode <span class="req">*</span></span>
+          <select class="in sel"><option>Call</option><option>WhatsApp</option><option>Mail</option><option>Visit</option></select>
+        </div>
+        <div><span class="fl">Customer response <span class="req">*</span></span>
+          <select class="in sel">
+            <option value="">Choose response</option>
+            <option>High Price</option>
+            <option>Price offered</option>
+            <option>Order Booked</option>
+            <option>No Requirement</option>
+            <option>Enquiry</option>
+            <option>Sample booked</option>
+          </select>
+        </div>
+        <div><span class="fl">Product</span><div class="in" placeholder=""></div></div>
+        <div style="grid-column:1/-1"><span class="fl">Next call date</span><div class="in" placeholder="dd/mm/yyyy"></div>
+          <div class="hint">Leave empty to schedule from the customer’s calling frequency. Domestic: response is enough — details optional.</div>
+        </div>
+        <div style="grid-column:1/-1">
+          <span class="linkish" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='none'?'block':'none'">▶ Add call details</span>
+          <div style="display:none;margin-top:8px"><div class="in ta" placeholder="Optional remarks"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-f">
+      <span class="btn btn-grey" onclick="closeModal('logCallModal')">Cancel</span>
+      <span class="btn btn-g" onclick="closeModal('logCallModal');toast('Call saved (wireframe)')">Save call</span>
+    </div>
+  </div>
+</div>
+
+<!-- Add customer modal – fields from client image -->
+<div class="modal-bg" id="addCustomerModal">
+  <div class="modal wide">
+    <div class="modal-h">Add customer <button type="button" onclick="closeModal('addCustomerModal')">×</button></div>
+    <div class="modal-b">
+      <div class="g g-2">
+        <div style="grid-column:1/-1"><span class="fl">Name <span class="req">*</span></span><div class="in"></div></div>
+        <div><span class="fl">State</span><div class="in"></div></div>
+        <div><span class="fl">Zone</span><select class="in sel"><option>East</option><option>West</option><option>North</option><option>South</option><option>ME Export</option></select></div>
+        <div><span class="fl">VA group</span><select class="in sel"><option>—</option><option>VA 1</option><option>VA 2</option><option>VA 3</option><option>VA 4</option></select></div>
+        <div><span class="fl">Customer class</span><select class="in sel"><option>—</option><option>A</option><option>B</option><option>C</option></select></div>
+        <div><span class="fl">Calling frequency</span><select class="in sel"><option>Fortnightly</option><option>Weekly</option><option>Monthly</option><option>Daily</option></select></div>
+        <div><span class="fl">Type</span><select class="in sel"><option>Active</option><option>Inactive</option></select></div>
+        <div><span class="fl">Owner</span><select class="in sel"><option>Hitesh (ISE)</option><option>A. Sharma (ME)</option></select></div>
+        <div style="grid-column:1/-1"><span class="fl">Products (comma separated)</span><div class="in ta"></div></div>
+      </div>
+    </div>
+    <div class="modal-f">
+      <span class="btn btn-grey" onclick="closeModal('addCustomerModal')">Cancel</span>
+      <span class="btn btn-g" onclick="closeModal('addCustomerModal');toast('Customer saved (wireframe)')">Save customer</span>
+    </div>
+  </div>
+</div>
+
+<!-- New marketing campaign modal – fields from client images -->
+<div class="modal-bg" id="campaignModal">
+  <div class="modal wide">
+    <div class="modal-h">New marketing campaign <button type="button" onclick="closeModal('campaignModal')">×</button></div>
+    <div class="modal-b">
+      <div class="g g-2">
+        <div style="grid-column:1/-1"><span class="fl">Campaign name <span class="req">*</span></span>
+          <div class="in">e.g. Sunflower lecithin powder launch — pharma</div>
+        </div>
+        <div><span class="fl">Type <span class="req">*</span></span>
+          <select class="in sel"><option>Email mailer</option><option>WhatsApp broadcast</option><option>Price circular</option><option>Product launch</option><option>Exhibition</option></select>
+        </div>
+        <div><span class="fl">Status</span>
+          <select class="in sel"><option>Planned</option><option>Running</option><option>Completed</option><option>Cancelled</option></select>
+        </div>
+        <div><span class="fl">Start date</span><div class="in">07-12-2026</div></div>
+        <div><span class="fl">End date</span><div class="in">06-01-2027</div></div>
+        <div><span class="fl">Product focus</span><div class="in">Sunflower lecithin powder</div></div>
+        <div><span class="fl">Venue / channel</span><div class="in">e.g. Fi India, Mumbai</div></div>
+        <div><span class="fl">Budget (₹)</span><div class="in">50000</div></div>
+        <div><span class="fl">Owner</span><select class="in sel"><option>Hitesh (ISE)</option><option>A. Sharma (ME)</option></select></div>
+        <div style="grid-column:1/-1"><span class="fl">Objective</span><div class="in ta">What should this campaign achieve?</div></div>
+        <div style="grid-column:1/-1"><span class="fl">Message (use {name} for the recipient)</span>
+          <div class="in ta">Dear {name}, we are pleased to introduce our sunflower lecithin powder for pharma applications…</div>
+        </div>
+      </div>
+      <div class="sec">Audience</div>
+      <div>
+        <span class="cbx on"><i></i> Active customers</span>
+        <span class="cbx"><i></i> Prospects</span>
+        <span class="cbx"><i></i> Open leads</span>
+      </div>
+      <div class="hint" style="margin:8px 0 4px">Customer zones (none ticked = all)</div>
+      <div>
+        <span class="cbx"><i></i> East</span>
+        <span class="cbx"><i></i> West</span>
+        <span class="cbx"><i></i> Export 01</span>
+        <span class="cbx"><i></i> Export 02</span>
+        <span class="cbx"><i></i> Other</span>
+      </div>
+      <div class="g g-2" style="margin-top:10px">
+        <div><span class="fl">Customer VA</span><select class="in sel"><option>Any VA</option><option>VA 1</option><option>VA 2</option><option>VA 3</option><option>VA 4</option></select></div>
+        <div><span class="fl">Lead industry</span><select class="in sel"><option>Any Industry</option><option>Pharma</option><option>Food</option><option>Feed</option></select></div>
+      </div>
+      <div class="info" style="margin-top:10px"><div class="nt">Recipient summary</div>26 recipients — 26 customers, 0 leads</div>
+    </div>
+    <div class="modal-f">
+      <span class="btn btn-grey" onclick="closeModal('campaignModal')">Cancel</span>
+      <span class="btn btn-g" onclick="closeModal('campaignModal');toast('Campaign saved (wireframe)')">Save campaign</span>
+    </div>
+  </div>
+</div>
+
+<!-- Enquiry close modal -->
+<div class="modal-bg" id="closeModal">
+  <div class="modal">
+    <div class="modal-h">Update final status <button type="button" onclick="closeModal('closeModal')">×</button></div>
+    <div class="modal-b">
+      <div><span class="fl">Final status <span class="req">*</span></span>
+        <select class="in sel"><option>Released for Order Creation</option><option>Rejected / Lost</option><option>Drop</option></select>
+      </div>
+      <div class="g g-2" style="margin-top:10px">
+        <div><span class="fl">Final qty (MT)</span><div class="in">24</div></div>
+        <div><span class="fl">Final price / MT</span><div class="in">1360</div></div>
+      </div>
+      <div style="margin-top:10px"><span class="fl">Lost reason (if Lost)</span>
+        <select class="in sel"><option>—</option><option>Price</option><option>Quality</option><option>Payment Term</option><option>Competitor</option></select>
+      </div>
+    </div>
+    <div class="modal-f">
+      <span class="btn btn-grey" onclick="closeModal('closeModal')">Cancel</span>
+      <span class="btn btn-g" onclick="closeModal('closeModal');toast('Status updated (wireframe)')">Save</span>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const views = [
+    'today','calling','call-report','enquiries','enquiry-create','enquiry-detail',
+    'quotations','quotation-detail','campaigns',
+    'conversion','masters','reports','orders','contracts','outstanding','targets','competitor','drm','flow','scope'
+  ];
+
+  function current() {
+    const h = (location.hash || '#today').replace(/^#/, '');
+    return views.includes(h) ? h : 'today';
+  }
+  function go(id) { location.hash = id; }
+
+  function render() {
+    const id = current();
+    document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'view-' + id));
+    document.querySelectorAll('#sidenav a.sub').forEach(a => {
+      a.classList.toggle('act', a.getAttribute('data-nav') === id);
+    });
+    window.scrollTo(0, 0);
+  }
+
+  function toast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('on');
+    setTimeout(() => t.classList.remove('on'), 2200);
+  }
+  function openModal(id){ document.getElementById(id).classList.add('on'); }
+  function closeModal(id){ document.getElementById(id).classList.remove('on'); }
+  function openLogCall(name){
+    const sel = document.getElementById('logCallCustomer');
+    if (name) {
+      for (const o of sel.options) { if (o.text === name) { sel.value = name; break; } }
+    } else sel.value = '';
+    openModal('logCallModal');
+  }
+  function openAddCustomer(){ openModal('addCustomerModal'); }
+  function openCloseModal(){ openModal('closeModal'); }
+
+  window.addEventListener('hashchange', render);
+  window.addEventListener('DOMContentLoaded', () => {
+    if (!location.hash) location.hash = '#today';
+    render();
+  });
+</script>
+</body>
+</html>
